@@ -1,0 +1,952 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #F4F1ED;
+}
+
+.hero {
+    width: 1920px;
+    height: 403px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.nav {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1444px;
+    height: 134px;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+.hero-text {
+    position: absolute;
+    top: 239px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+}
+
+
+.hero h1 {
+    font-family: 'Unbounded', sans-serif;
+   
+    font-size: 48px;
+    line-height: 100%;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-align: center;
+    
+}
+
+
+.hero h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #987a70;
+    text-align: center;
+}
+
+
+
+.container {
+    width: 100%;
+    max-width: 1858px;
+    margin: 40px auto;
+    padding: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 598px);
+    gap: 32px;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 598px;
+    height: 863px;
+    position: relative; 
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    right: 25px;
+    color: #ffffff;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #e6ddd4;
+}
+
+.card-text time {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #f3d6aa;
+    margin-top: 6px;
+}
+
+.card p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.modal-recipe {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-recipe:target {
+    display: block;
+}
+
+.modal-recipe-content {
+    background-color: #F4F1ED;
+    margin: 5% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.modal-recipe-close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #47382C;
+    text-decoration: none;
+}
+
+.modal-recipe-close:hover {
+    color: #987A70;
+}
+
+.modal-recipe-content h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    color: #47382C;
+    margin-bottom: 20px;
+    padding-right: 30px;
+}
+
+.modal-recipe-content h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    color: #987A70;
+    margin: 15px 0 10px 0;
+}
+
+.ingredients-list {
+    list-style: none;
+    padding: 0;
+}
+
+.ingredients-list li {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #47382C;
+    padding: 5px 0;
+}
+
+.modal-recipe-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #47382C;
+    line-height: 1.6;
+}
+
+.modal-recipe-open {
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+.button {
+    text-align: center;
+    margin-top: 49px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.button button {
+    width: 1818px;
+    height: 80px;
+    border:  1px solid #987A70;
+    background: #F4F1ED;
+    color: #987A70;
+    cursor: pointer;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #F4F1ED;
+    margin: 5% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #47382C;
+}
+
+.close:hover {
+    color: #987A70;
+}
+
+.modal-content h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 24px;
+    color: #47382C;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #47382C;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #987A70;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #47382C;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #987A70;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #47382C;
+}
+
+.contacts {
+    width: 1920px;
+    margin: 0 auto;
+    background-color: #F4F1ED;
+    display: flex;
+    letter-spacing: 5%;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 0 49px 0;
+}
+
+.contacts h2 {
+    width: 1398px;
+    height: 36px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: 5%;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 70px ;
+    color: #47382C;
+}
+.contacts-grid {
+    width: 920px;
+    height: 39px;
+    display: flex;
+    flex-direction: row;
+    gap: 120px;
+    margin-bottom: 70px;
+}
+
+.contacts-item {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    gap: 4px;
+}
+
+.contacts-item h4 {
+    font-size: 12px;
+    color: #47382C;
+}
+
+.contacts-item p, .contacts-item a {
+    font-size: 14px;
+    color: #927B66;
+    text-decoration: none;
+    margin: 0;
+}
+
+.subscribe-block {
+    width: 989px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.subscribe-block h3 {
+    width: 989px;
+    height: 24px;
+    font-family: 'STIX Two Text', serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #47382C;
+    text-align: center;
+    margin: 0;
+}
+    
+
+.subscribe-subtitle {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0px;
+    text-align: center;
+    color: #927B66;
+    margin: 0 0 25px 0;
+}
+
+.social-pills {
+    width: 989px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
+
+.pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 10px;
+    height: 44px;
+    border-radius: 100px;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 130%;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    color: #927B66;
+    text-decoration: none;
+}
+
+.pill-link img {
+    width: 16px;
+    height: 16px;
+}
+
+.logo-circle {
+    width: 85px;
+    height: 84px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-text {
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.nav-socials {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-socials img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+}
+
+.cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.cart-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.profile-btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.main-footer {
+    background-color: #423230; 
+    width: 1920px;
+    height: 340px;
+    margin: 0 auto;
+    padding: 50px 0 20px 0;
+}
+
+
+.footer-top {
+    width: 1900px;
+    margin: 0 auto;
+    padding: 0 40px 40px 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-col {
+    width: 202.36px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-col h5 {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 130%;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+    color: #ece8e8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #c2a077;
+    text-decoration: none;
+}
+
+.footer-right {
+    width: 315px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.newsletter-text {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #927b66;
+    margin: 0;
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.newsletter-form input {
+    width: 265px;
+    height: 41px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: none;
+    background: #ffffff;
+    font-family: 'Mulish', sans-serif;
+    font-size: 13px;
+    color: #B6B6B6;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.newsletter-form div::placeholder {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    color: #B6B6B6;
+    opacity: 1;
+}
+
+.newsletter-form button {
+    position: static;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    background: #ffffff;
+    color: #000000;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.footer-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.footer-social-icon img {
+    width: 16px;
+    height: 16px;
+}
+
+.footer-bottom {
+    width: 1600px;
+    margin: -19px;
+    padding: 20px 20px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    color: #c2a077;
+}
+.footer-bottom a {
+    color: #c2a077;
+    text-decoration: none;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+}
+
+@media (max-width: 1200px) {
+
+    .hero,
+    .contacts,
+    .main-footer {
+        width: 100%;
+    }
+
+    .nav {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .card {
+        width: 100%;
+        height: 700px;
+    }
+
+    .button {
+        padding: 0 20px;
+    }
+
+    .button button {
+        width: 100%;
+    }
+
+    .contacts-grid {
+        width: 100%;
+        gap: 50px;
+        justify-content: center;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 0 20px;
+    }
+
+    .footer-top {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 40px;
+        padding: 0 20px 40px;
+    }
+
+    .footer-bottom {
+        width: 100%;
+        margin: 0;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero {
+        height: 550px;
+    }
+
+    .nav {
+        height: auto;
+        padding-top: 20px;
+    }
+
+    .menu {
+        position: static;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .logo-circle {
+        position: static;
+        transform: none;
+        margin: 20px auto;
+    }
+
+    .nav-right {
+        position: static;
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .hero-text {
+        top: 340px;
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        height: 550px;
+    }
+
+    .contacts h2 {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .contacts-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .subscribe-block,
+    .subscribe-block h3,
+    .social-pills {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .main-footer {
+        height: auto;
+    }
+
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-right {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        height: 620px;
+    }
+
+    .menu a,
+    .nav-text {
+        font-size: 12px;
+    }
+
+    .hero-text {
+        top: 390px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero h3 {
+        font-size: 14px;
+    }
+
+    .card {
+        height: 420px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    .button button {
+        height: 65px;
+        font-size: 16px;
+    }
+
+    .pill-link {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsletter-form input {
+        width: 100%;
+    }
+}
+.nav-text {
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.nav-text:hover {
+    opacity: 0.8;
+}

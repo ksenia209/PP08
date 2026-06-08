@@ -1,0 +1,458 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кондитерская студия</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+   <header class="hero">
+    <img src="{% static 'image1.jpg' %}" alt="Главный баннер" class="hero-bg">
+    <div class="nav">
+        <div class="menu">
+           <a href="#">Обучение</a>
+           <a href="#">Техкарта</a>
+           <a href="#">Вкусы</a>
+           <a href="#">Галерея</a>
+           <a href="#">Обо мне</a>
+        </div>
+        <div class="logo-circle">
+            <img src="{% static 'logo.png' %}" alt="Логотип">
+        </div>
+        <div class="nav-right">
+            <p class="nav-text">Блог</p>
+            <a href="#contacts" class="nav-text" style="text-decoration: none;">Контакты</a>  
+            <div class="nav-socials">
+                <div><img src="{% static 'Frame.svg' %}" alt="WhatsApp"></div>
+                <div><img src="{% static 'hhhh.svg' %}" alt="Instagram"></div>
+                <div><img src="{% static 'oooo.svg' %}" alt="VK"></div>
+                <div class="cart-btn">
+                    <img src="{% static 'Vector.svg' %}" alt="Корзина">
+                </div>
+                <div class="profile-btn">
+                    <img src="{% static 'Group.svg' %}" alt="Профиль">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-text">
+        <h1>Кондитерская студия</h1>
+        <h3>Муссовые, бисквитные и бенто торты на заказ</h3>
+    </div>
+</header>
+
+<div class="container">
+    <div class="cards">
+        <a href="#recipe1" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image2.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        <a href="#recipe2" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image3.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        <a href="#recipe3" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image4.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        <a href="#recipe4" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image5.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        <a href="#recipe5" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image6.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        <a href="#recipe6" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static 'image7.jpg' %}" alt="Заголовок блога шоколад Дубайская мечта">
+                <div class="card-text">
+                    <h3>Заголовок блога шоколад "Дубайская мечта"</h3>
+                    <time>12.07.2025</time>
+                </div>
+            </div>
+        </a>
+
+        {% for card in cards %}
+        <a href="#recipe{{ card.id }}" class="modal-recipe-open">
+            <div class="card">
+                <img src="{% static card.image_name %}" alt="{{ card.title }}">
+                <div class="card-text">
+                    <h3>{{ card.title }}</h3>
+                    <time>{{ card.date_text }}</time>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div id="recipe1" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 250г</li>
+                <li>Сахар - 200г</li>
+                <li>Какао - 50г</li>
+                <li>Яйца - 3 шт</li>
+                <li>Сливки - 300мл</li>
+                <li>Шоколад - 200г</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Смешайте сухие ингредиенты. Взбейте яйца с сахаром. Соедините все вместе. Выпекайте 35 минут при 180°C. Для крема растопите шоколад со сливками. Промажьте коржи и оставьте на 4 часа.</p>
+        </div>
+    </div>
+
+    <div id="recipe2" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 250г</li>
+                <li>Сахар - 200г</li>
+                <li>Какао - 50г</li>
+                <li>Яйца - 3 шт</li>
+                <li>Масло - 100г</li>
+                <li>Молоко - 200мл</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Взбейте масло с сахаром. Добавьте яйца и молоко. Всыпьте муку и какао. Выпекайте 40 минут. Покройте глазурью.</p>
+        </div>
+    </div>
+
+    <div id="recipe3" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 300г</li>
+                <li>Сахар - 250г</li>
+                <li>Какао - 40г</li>
+                <li>Яйца - 4 шт</li>
+                <li>Кефир - 250мл</li>
+                <li>Сода - 1 ч.л.</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Смешайте все ингредиенты. Выпекайте 35 минут. Для пропитки используйте сгущенное молоко.</p>
+        </div>
+    </div>
+
+    <div id="recipe4" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 200г</li>
+                <li>Сахар - 180г</li>
+                <li>Какао - 30г</li>
+                <li>Яйца - 2 шт</li>
+                <li>Йогурт - 200г</li>
+                <li>Разрыхлитель - 10г</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Взбейте яйца с сахаром. Добавьте йогурт и муку. Выпекайте 30 минут. Украсьте шоколадной глазурью.</p>
+        </div>
+    </div>
+
+    <div id="recipe5" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 280г</li>
+                <li>Сахар - 220г</li>
+                <li>Какао - 60г</li>
+                <li>Яйца - 3 шт</li>
+                <li>Сливки - 250мл</li>
+                <li>Мед - 50г</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Смешайте муку, сахар, какао. Добавьте яйца и мед. Выпекайте 40 минут. Промажьте сливочным кремом.</p>
+        </div>
+    </div>
+
+    <div id="recipe6" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: Шоколадный торт "Дубайская мечта"</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 220г</li>
+                <li>Сахар - 190г</li>
+                <li>Какао - 45г</li>
+                <li>Яйца - 3 шт</li>
+                <li>Масло - 120г</li>
+                <li>Молоко - 180мл</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Растопите масло. Смешайте с сахаром и яйцами. Добавьте муку и какао. Выпекайте 35 минут.</p>
+        </div>
+    </div>
+
+    {% for card in cards %}
+    <div id="recipe{{ card.id }}" class="modal-recipe">
+        <div class="modal-recipe-content">
+            <a href="#" class="modal-recipe-close">&times;</a>
+            <h2>Рецепт: {{ card.title }}</h2>
+            <h3>Ингредиенты:</h3>
+            <ul class="ingredients-list">
+                <li>Мука - 250г</li>
+                <li>Сахар - 200г</li>
+                <li>Какао - 50г</li>
+                <li>Яйца - 3 шт</li>
+                <li>Сливки - 300мл</li>
+                <li>Шоколад - 200г</li>
+            </ul>
+            <h3>Приготовление:</h3>
+            <p>Смешайте сухие ингредиенты. Взбейте яйца с сахаром. Соедините все вместе. Выпекайте 35 минут при 180°C.</p>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="button">
+        <button>Заказать</button>
+    </div>
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Оформление заказа</h2>
+        <form id="orderForm">
+            <div class="form-group">
+                <label>Имя <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+                <label>Фамилия <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+                <label>Телефон <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Адрес доставки <span class="required">*</span></label>
+                <input type="text" id="address" name="address" required>
+            </div>
+            <div class="form-group">
+                <label>Комментарий к заказу</label>
+                <textarea id="comment" name="comment"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('orderModal');
+    const orderBtn = document.querySelector('.button button');
+    const closeBtn = document.querySelector('.close');
+
+    orderBtn.onclick = function() {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    closeBtn.onclick = function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const address = document.getElementById('address').value;
+        
+        if (!firstName || !lastName || !phone || !email || !address) {
+            alert('Пожалуйста, заполните все обязательные поля!');
+            return;
+        }
+        
+        alert(`Спасибо, ${firstName} ${lastName}!\nВаша заявка принята.\nМы свяжемся с вами по телефону ${phone} в ближайшее время.`);
+        
+        document.getElementById('orderForm').reset();
+        
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+</script>
+
+<script>
+    const recipeLinks = document.querySelectorAll('.modal-recipe-open');
+    recipeLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const modalRecipe = document.querySelector(targetId);
+            if (modalRecipe) {
+                modalRecipe.style.display = 'block';
+            }
+        });
+    });
+    const closeBtns = document.querySelectorAll('.modal-recipe-close');
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const modalRecipe = this.closest('.modal-recipe');
+            if (modalRecipe) {
+                modalRecipe.style.display = 'none';
+            }
+        });
+    });
+    window.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal-recipe')) {
+            e.target.style.display = 'none';
+        }
+    });
+</script>
+
+<section class="contacts" id="contacts">
+    <h2>КОНТАКТЫ</h2>
+    <div class="contacts-grid">
+        <div class="contacts-item">
+            <h4>РЕЖИМ РАБОТЫ</h4>
+            <p>С 10:00 до 14:00</p>
+        </div>
+        <div class="contacts-item">
+            <h4>ПРИНИМАЮ ЗАКАЗЫ</h4>
+            <p>с 10:00 до 20:00</p>
+        </div>
+        <div class="contacts-item">
+            <h4>ТЕЛЕФОН</h4>
+            <p>+7 925 229-67-12</p>
+        </div>
+        <div class="contacts-item">
+            <h4>ПОЧТА</h4>
+            <p>bymironova@ya.ru</p>
+        </div>
+    </div>
+
+    <div class="subscribe-block">
+        <h3>Подписывайтесь на меня в социальных сетях</h3>
+        <p class="subscribe-subtitle">Там вы найдёте много полезного контента и сможете узнавать больше о курсах, акциях и новостях!</p>
+        <div class="social-pills">
+            <a href="#" class="pill-link"><img src="{% static 'иии.svg' %}" alt="tiktok"> BYMIRONOVA</a>
+            <a href="#" class="pill-link"><img src="{% static 'ppp.svg' %}" alt="YouTube"> BYMIRONOVA3032</a>
+            <a href="#" class="pill-link"><img src="{% static 'ee.svg' %}" alt="telega"> BYMIRONOVADESSERTS</a>
+            <a href="#" class="pill-link"><img src="{% static 'dd.svg' %}" alt="Instagram"> BYMIRONOVA</a>
+            <a href="#" class="pill-link"><img src="{% static 'aa.svg' %}" alt="VK"> BYMIRONOVAPREMUM</a>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-top">
+        <div class="footer-col">
+            <h5>ИНФОРМАЦИЯ</h5>
+            <ul>
+                <li><a href="#">Обо мне</a></li>
+                <li><a href="#">Галерея</a></li>
+                <li><a href="#">Все виды начинок</a></li>
+                <li><a href="#">Блог</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col">
+            <h5>УСЛУГИ</h5>
+            <ul>
+                <li><a href="#">Обучение</a></li>
+                <li><a href="#">Продажа техкарт</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col footer-right">
+            <p class="newsletter-text">Подпишись на рассылку новостей и узнавай всю актуальную информацию первым!</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="email" required>
+                <button type="submit"><img src="{% static 'u.svg' %}" alt="Стрелка"></button>
+            </form>
+            <div class="footer-socials">
+                <a href="#" class="footer-social-icon"><img src="{% static 'иии.svg' %}" alt="tiktok"></a>
+                <a href="#" class="footer-social-icon"><img src="{% static 'ppp.svg' %}" alt="YouTube"></a>
+                <a href="#" class="footer-social-icon"><img src="{% static 'ee.svg' %}" alt="telega"></a>
+                <a href="#" class="footer-social-icon"><img src="{% static 'dd.svg' %}" alt="Instagram"></a>
+                <a href="#" class="footer-social-icon"><img src="{% static 'aa.svg' %}" alt="VK"></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>2024 Все права защищены</p>
+        <p><a href="#">Пользовательское соглашение</a></p>
+        <p><a href="#">Политика обработки персональных данных</a></p>
+    </div>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
